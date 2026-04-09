@@ -1,0 +1,139 @@
+@import '@solana/wallet-adapter-react-ui/styles.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #080808;
+  color: #e0e0e0;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* Scrollable areas */
+.scroll-area {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.scroll-area::-webkit-scrollbar {
+  display: none;
+}
+
+/* Wallet adapter overrides */
+.wallet-adapter-button {
+  font-family: 'JetBrains Mono', monospace !important;
+  background: #FCA311 !important;
+  color: #000 !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  height: 40px !important;
+  padding: 0 16px !important;
+}
+
+.wallet-adapter-button:hover:not([disabled]) {
+  background: #e8920d !important;
+}
+
+.wallet-adapter-modal-wrapper {
+  background: #111111 !important;
+  border: 1px solid #1e1e1e !important;
+  border-radius: 12px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+.wallet-adapter-modal-title {
+  color: #e0e0e0 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+.wallet-adapter-modal-list li {
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  margin-bottom: 4px !important;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button {
+  background: #1e1e1e !important;
+  color: #e0e0e0 !important;
+  border-radius: 8px !important;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button:hover {
+  background: #2a2a2a !important;
+}
+
+.wallet-adapter-dropdown {
+  z-index: 100 !important;
+}
+
+.wallet-adapter-modal-wrapper {
+  z-index: 200 !important;
+}
+
+/* Yellow glow effect */
+.yellow-glow {
+  box-shadow: 0 0 20px rgba(252, 163, 17, 0.2), 0 0 40px rgba(252, 163, 17, 0.05);
+}
+
+/* Shimmer skeleton */
+.skeleton {
+  background: linear-gradient(90deg, #1e1e1e 25%, #2a2a2a 50%, #1e1e1e 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Slide up animation */
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+/* Pulse dot */
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.pulse-dot {
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+/* Number ticker */
+.num-up {
+  color: #22c55e;
+}
+.num-down {
+  color: #ef4444;
+}
+
+/* Mobile safe area */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
